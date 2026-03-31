@@ -4,9 +4,9 @@
 
 **Goal:** Build a self-custodial TON testnet wallet as a Next.js web app — create/import wallets, view balances & transactions, send & receive TON, with address substitution protection.
 
-**Architecture:** SSR-first Next.js 15 App Router. Server Components render page shells with Suspense boundaries; client components at the leaves handle interactivity and TON SDK calls. Zustand persists wallet config to localStorage, TanStack Query manages blockchain state with polling. All crypto via Web Crypto API. Overlays use ResponsiveModal (Dialog on desktop, Drawer on mobile).
+**Architecture:** SSR-first Next.js 16 App Router (Turbopack). Server Components render page shells with Suspense boundaries; client components at the leaves handle interactivity and TON SDK calls. Zustand persists wallet config to localStorage, TanStack Query manages blockchain state with polling. All crypto via Web Crypto API. Overlays use ResponsiveModal (Dialog on desktop, Drawer on mobile). Buffer polyfill via Turbopack `resolveAlias` + explicit `globalThis.Buffer` in client components.
 
-**Tech Stack:** Next.js 15, TypeScript 5, Tailwind CSS v4, shadcn/ui, @ton/ton ^16, @ton/core ^0.63, @ton/crypto ^3.3, TanStack Query v5, Zustand 5, qrcode.react ^4, Vitest, React Testing Library
+**Tech Stack:** Next.js 16, TypeScript 5, Tailwind CSS v4, shadcn/ui (base-nova style), @ton/ton ^16, @ton/core ^0.63, @ton/crypto ^3.3, TanStack Query v5, Zustand 5, qrcode.react ^4, Vitest, React Testing Library
 
 **Design Spec:** `docs/superpowers/specs/2026-03-31-ton-wallet-design.md`
 
@@ -14,27 +14,25 @@
 
 ## Phase 1: Project Setup
 
-### Task 1: Scaffold Next.js & Install Dependencies
-- [ ] `pnpm dlx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias "@/*" --use-pnpm --turbopack`
-- [ ] `pnpm add @ton/ton@^16 @ton/core@^0.63 @ton/crypto@^3.3 @tanstack/react-query@^5 zustand@^5 qrcode.react@^4 buffer@^6`
-- [ ] `pnpm add -D vitest @testing-library/react @testing-library/jest-dom @vitejs/plugin-react jsdom`
-- [ ] Create feature directory structure (`features/wallet/create`, `features/wallet/import`, `features/dashboard`, `features/send`, `features/receive`, `shared/lib/ton`, `shared/stores`, `shared/hooks`, `shared/components`, `shared/constants`, `app/(auth)/create`, `app/(auth)/import`, `app/(wallet)/dashboard`)
+### Task 1: Scaffold Next.js + shadcn/ui & Install Dependencies
+- [x] `pnpm dlx shadcn@latest init -t next` — scaffolds Next.js 16 + shadcn/ui (base-nova style, Turbopack)
+- [x] Move scaffolded project into `src/` directory structure, update tsconfig `@/*` → `./src/*`
+- [x] `pnpm add @ton/ton@^16 @ton/core@^0.63 @ton/crypto@^3.3 @tanstack/react-query@^5 zustand@^5 qrcode.react@^4 buffer@^6`
+- [x] `pnpm add -D vitest @testing-library/react @testing-library/jest-dom @vitejs/plugin-react jsdom`
+- [x] `pnpm dlx shadcn@latest add button input card dialog drawer alert-dialog alert badge skeleton popover tooltip tabs label textarea separator scroll-area checkbox sonner` (toast deprecated → sonner)
+- [x] Create feature directory structure (`features/wallet/create`, `features/wallet/import`, `features/dashboard`, `features/send`, `features/receive`, `shared/lib/ton`, `shared/stores`, `shared/hooks`, `shared/components`, `shared/constants`, `app/(auth)/create`, `app/(auth)/import`, `app/(wallet)/dashboard`)
 - [ ] Commit
 
-### Task 2: Buffer Polyfill & Next.js Config
-- [ ] Update `next.config.ts` — webpack Buffer polyfill for `@ton/crypto` (resolve `buffer/`, ProvidePlugin for `Buffer`)
-- [ ] Verify dev server starts without errors
+### Task 2: Buffer Polyfill & Next.js Config (Turbopack)
+- [x] Update `next.config.ts` — Turbopack `resolveAlias` for `buffer` (no webpack needed in Next.js 16)
+- [x] Create `src/lib/polyfills.ts` — sets `globalThis.Buffer` for client components (Turbopack has no ProvidePlugin equivalent)
+- [x] Verify `pnpm dev`, `pnpm build` pass
 - [ ] Commit
 
-### Task 3: Install shadcn/ui Components
-- [ ] `pnpm dlx shadcn@latest init` (New York, Zinc, CSS variables)
-- [ ] `pnpm dlx shadcn@latest add button input card dialog drawer alert-dialog alert toast badge skeleton popover tooltip tabs label textarea separator scroll-area checkbox sonner`
-- [ ] Commit
-
-### Task 4: Vitest Configuration
-- [ ] Create `vitest.config.ts` (jsdom, react plugin, `@/` alias, `src/**/*.test.{ts,tsx}`)
-- [ ] Add `"test": "vitest run"` and `"test:watch": "vitest"` to package.json scripts
-- [ ] Verify `pnpm test` exits cleanly
+### Task 3: Vitest Configuration
+- [x] Create `vitest.config.ts` (jsdom, react plugin, `@/` alias, `src/**/*.test.{ts,tsx}`)
+- [x] Add `"test": "vitest run"` and `"test:watch": "vitest"` to package.json scripts
+- [x] Verify `pnpm test` passes
 - [ ] Commit
 
 ---
