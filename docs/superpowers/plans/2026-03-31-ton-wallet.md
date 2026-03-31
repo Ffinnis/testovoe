@@ -190,37 +190,37 @@
 
 ### Task 18: Dashboard Layout & Skeletons
 
-- [ ] Create `src/app/(wallet)/layout.tsx` — auth guard (redirect to / if no session, /create if no wallets)
+- [x] Create `src/app/(wallet)/layout.tsx` — auth guard (redirect to / if no session, /create if no wallets)
 
-- [ ] Create `src/app/(wallet)/dashboard/skeletons.tsx` — `BalanceSkeleton`, `TransactionsSkeleton`
+- [x] Create `src/app/(wallet)/dashboard/skeletons.tsx` — `BalanceSkeleton`, `TransactionsSkeleton`
 
-- [ ] Create `src/app/(wallet)/dashboard/page.tsx` — dynamic import DashboardContent with `ssr: false`, Suspense with skeletons
+- [x] Create `src/app/(wallet)/dashboard/page.tsx` — dynamic import DashboardContent with `ssr: false`, Suspense with skeletons
 
-- [ ] Commit
+- [x] Commit
 
 ### Task 19: Balance Card & Dashboard Header
 
-- [ ] Create `src/features/dashboard/hooks/use-balance.ts` — `useQuery` with `getBalance`, `refetchInterval: 10_000`
+- [x] Create `src/features/dashboard/hooks/use-balance.ts` — `useQuery` with `getBalance`, `refetchInterval: 10_000`
 
-- [ ] Create `src/features/dashboard/components/balance-card.tsx` — address display, balance (4 decimals), Send + Receive buttons
+- [x] Create `src/features/dashboard/components/balance-card.tsx` — address display, balance (4 decimals), Send + Receive buttons
 
-- [ ] Create `src/features/dashboard/components/dashboard-header.tsx` — wallet identicon + label (tap opens switcher), Lock button
+- [x] Create `src/features/dashboard/components/dashboard-header.tsx` — wallet identicon + label (tap opens switcher), Lock button
 
-- [ ] Create `src/features/dashboard/components/dashboard-content.tsx` — assembles header, balance, transaction list, and all overlay state (send, receive, wallet switcher, address book). Start with stub overlays.
+- [x] Create `src/features/dashboard/components/dashboard-content.tsx` — assembles header, balance, transaction list, and all overlay state (send, receive, wallet switcher, address book). Start with stub overlays.
 
-- [ ] Commit
+- [x] Commit
 
 ### Task 20: Transaction List & Detail
 
-- [ ] Create `src/features/dashboard/hooks/use-transactions.ts` — `useQuery` with `getTransactions`, parse in/out messages, extract comment (op=0 → loadStringTail), `refetchInterval: 10_000`
+- [x] Create `src/features/dashboard/hooks/use-transactions.ts` — `useQuery` with `getTransactions`, parse in/out messages, extract comment (op=0 → loadStringTail), `refetchInterval: 10_000`
 
-- [ ] Create `src/features/dashboard/components/transaction-item.tsx` — direction icon, counterparty identicon + truncated address, amount (green/red), relative time, dust de-emphasis (P6)
+- [x] Create `src/features/dashboard/components/transaction-item.tsx` — direction icon, counterparty identicon + truncated address, amount (green/red), relative time, dust de-emphasis (P6)
 
-- [ ] Create `src/features/dashboard/components/transaction-list.tsx` — tabs (All/Sent/Received), debounced search, renders items, opens detail overlay
+- [x] Create `src/features/dashboard/components/transaction-list.tsx` — tabs (All/Sent/Received), debounced search, renders items, opens detail overlay
 
-- [ ] Create `src/features/dashboard/components/transaction-detail.tsx` — large colored amount, status badge, full from/to addresses with identicons, date, fee, sanitized comment (strip URLs for P6), "View on Explorer" link
+- [x] Create `src/features/dashboard/components/transaction-detail.tsx` — large colored amount, status badge, full from/to addresses with identicons, date, fee, sanitized comment (strip URLs for P6), "View on Explorer" link
 
-- [ ] Commit
+- [x] Commit
 
 ---
 

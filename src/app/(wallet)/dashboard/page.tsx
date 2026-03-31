@@ -1,7 +1,16 @@
+"use client"
+
+import dynamic from "next/dynamic"
+import { DashboardSkeleton } from "./skeletons"
+
+const DashboardContent = dynamic(
+  () =>
+    import("@/features/dashboard/components/dashboard-content").then(
+      (m) => m.DashboardContent,
+    ),
+  { ssr: false, loading: () => <DashboardSkeleton /> },
+)
+
 export default function DashboardPage() {
-  return (
-    <div className="flex min-h-svh items-center justify-center p-6">
-      <p className="text-muted-foreground">Dashboard — coming in Phase 5</p>
-    </div>
-  )
+  return <DashboardContent />
 }
