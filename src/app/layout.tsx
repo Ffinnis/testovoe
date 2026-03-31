@@ -1,17 +1,25 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import { DM_Sans, JetBrains_Mono } from "next/font/google"
 import { NextIntlClientProvider } from "next-intl"
+import { Toaster } from "sonner"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Providers } from "@/app/providers"
 import { cn } from "@/lib/utils"
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
+import type { Metadata } from "next"
 
-const fontMono = Geist_Mono({
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" })
+
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 })
+
+export const metadata: Metadata = {
+  title: "TON Wallet",
+  description: "Self-custodial TON testnet wallet",
+}
 
 export default async function RootLayout({
   children,
@@ -22,12 +30,20 @@ export default async function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={cn(
+        "antialiased",
+        jetbrainsMono.variable,
+        "font-sans",
+        dmSans.variable,
+      )}
     >
       <body>
         <ThemeProvider>
           <NextIntlClientProvider>
-            <Providers>{children}</Providers>
+            <Providers>
+              <div className="mx-auto min-h-svh max-w-md">{children}</div>
+              <Toaster position="top-center" />
+            </Providers>
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

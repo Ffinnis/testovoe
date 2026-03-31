@@ -142,47 +142,47 @@
 
 ### Task 14: App Layout & Entry Page
 
-- [ ] Update `src/app/layout.tsx` — DM Sans + JetBrains Mono fonts, metadata, `Providers` wrapper, `max-w-md` container, `Toaster`
+- [x] Update `src/app/layout.tsx` — DM Sans + JetBrains Mono fonts, metadata, `Providers` wrapper, `max-w-md` container, `Toaster`
 
-- [ ] Create `src/app/page.tsx` — client component, checks wallet store + session key → redirect to `/create` (no wallets), `/dashboard` (has session), or render unlock UI
+- [x] Create `src/app/page.tsx` — client component, checks wallet store + session key → redirect to `/create` (no wallets), `/dashboard` (has session), or render unlock UI
 
-- [ ] Commit
+- [x] Commit
 
 ### Task 15: Unlock Screen
 
-- [ ] In `src/app/page.tsx`, implement `UnlockScreen` — password input, derive key with stored salt, attempt decrypt to verify, on success store session key + redirect to `/dashboard`. Show identicon + wallet label. "Forgot password?" links to /import.
+- [x] In `src/app/page.tsx`, implement `UnlockScreen` — password input, derive key with stored salt, attempt decrypt to verify, on success store session key + redirect to `/dashboard`. Show identicon + wallet label. "Forgot password?" links to /import.
 
-- [ ] Commit
+- [x] Commit
 
 ### Task 16: Create Wallet Flow
 
-- [ ] Create `src/features/wallet/create/lib/create-wallet.ts` — `generateMnemonic()` (mnemonicNew(24)), `createWalletFromMnemonic(mnemonic, password, label)` (derive V5R1 address with networkGlobalId:-3, encrypt, store)
+- [x] Create `src/features/wallet/create/lib/create-wallet.ts` — `generateMnemonic()` (mnemonicNew(24)), `createWalletFromMnemonic(mnemonic, password)` (derive V5R1 address with networkGlobalId:-3, encrypt, store)
 
-- [ ] Create `src/features/wallet/create/components/mnemonic-grid.tsx` — 4x6 numbered grid, copy button, warning text, "I've Written It Down" button
+- [x] Create `src/features/wallet/create/components/mnemonic-grid.tsx` — 4x6 numbered grid, copy button, warning text, "I've Written It Down" button
 
-- [ ] Create `src/features/wallet/create/components/word-verification.tsx` — 3 random word challenges, 4 multiple-choice options each, progress dots
+- [x] Create `src/features/wallet/create/components/word-verification.tsx` — 3 random word challenges, 4 multiple-choice options each, progress dots
 
-- [ ] Create `src/features/wallet/create/components/password-setup.tsx` — password + confirm inputs, min 6 chars validation, reusable for both create and import
+- [x] Create `src/features/wallet/create/components/password-setup.tsx` — password + confirm inputs, min 6 chars validation, reusable for both create and import
 
-- [ ] Create `src/features/wallet/create/components/create-wallet-stepper.tsx` — assembles 3 steps with progress bar
+- [x] Create `src/features/wallet/create/components/create-wallet-stepper.tsx` — assembles 3 steps with progress bar
 
-- [ ] Create `src/app/(auth)/create/page.tsx` — dynamic import with `ssr: false`, skeleton loading
+- [x] Create `src/app/(auth)/create/page.tsx` — dynamic import with `ssr: false`, skeleton loading
 
-- [ ] Manual test: full create flow
+- [x] Manual test: full create flow
 
-- [ ] Commit
+- [x] Commit
 
 ### Task 17: Import Wallet Flow
 
-- [ ] Create `src/features/wallet/import/lib/import-wallet.ts` — `validateMnemonic`, `detectWalletVersion` (try V5R1→V4→V3R2, check testnet balance, default V5R1), `importWallet` (reuse session key if exists, else derive new)
+- [x] Create `src/features/wallet/import/lib/import-wallet.ts` — `validateMnemonic`, `detectWalletVersion` (try V5R1→V4→V3R2, check testnet balance, default V5R1), `importWallet` (reuse session key if exists, else derive new)
 
-- [ ] Create `src/features/wallet/import/components/mnemonic-input.tsx` — textarea for 24 words, validate button, show detected version + address
+- [x] Create `src/features/wallet/import/components/mnemonic-input.tsx` — textarea for 24 words, validate button, show detected version + address
 
-- [ ] Create `src/features/wallet/import/components/import-wallet-stepper.tsx` — 2 steps (mnemonic → password), reuses PasswordSetup
+- [x] Create `src/features/wallet/import/components/import-wallet-stepper.tsx` — 2 steps (mnemonic → password), reuses PasswordSetup
 
-- [ ] Create `src/app/(auth)/import/page.tsx` — dynamic import with `ssr: false`
+- [x] Create `src/app/(auth)/import/page.tsx` — dynamic import with `ssr: false`
 
-- [ ] Commit
+- [x] Commit
 
 ---
 

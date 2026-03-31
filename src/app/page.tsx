@@ -1,19 +1,50 @@
-import { Button } from "@/components/ui/button"
+"use client"
 
-export default function Page() {
-  return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
+import { useEffect, useMemo } from "react"
+import { useRouter } from "next/navigation"
+import { Skeleton } from "@/components/ui/skeleton"
+import { useWalletStore } from "@/shared/stores/wallet-store"
+import { getSessionKey } from "@/shared/lib/crypto-storage"
+import { UnlockScreen } from "@/features/wallet/unlock/components/unlock-screen"
+
+type PageState = "loading" | "redirect-create" | "redirect-dashboard" | "unlock"
+
+export default function EntryPage() {
+  const router = useRouter()
+  const wallets = useWalletStore((s) => s.wallets)
+  const activeWalletId = useWalletStore((s) => s.activeWalletId)
+  const isInitialized = useWalletStore((s) => s.isInitialized)
+  const initialize = useWalletStore((s) => s.initialize)
+
+  useEffect(() => {
+    initialize()
+  }, [initialize])
+
+  const pageState: PageState = useMemo(() => {
+    if (!isInitialized) return "loading"
+    if (wallets.length === 0) return "redirect-create"
+    if (getSessionKey() !== null) return "redirect-dashboard"
+    return "unlock"
+  }, [isInitialized, wallets])
+
+  useEffect(() => {
+    if (pageState === "redirect-create") router.push("/create")
+    else if (pageState === "redirect-dashboard") router.push("/dashboard")
+  }, [pageState, router])
+
+  if (pageState !== "unlock") {
+    return (
+      <div className="flex min-h-svh items-center justify-center p-6">
+        <div className="flex flex-col items-center gap-4">
+          <Skeleton className="size-16 rounded-full" />
+          <Skeleton className="h-5 w-24" />
+          <Skeleton className="h-10 w-64" />
         </div>
       </div>
-    </div>
-  )
+    )
+  }
+
+  const activeWallet = wallets.find((w) => w.id === activeWalletId) ?? wallets[0]
+
+  return <UnlockScreen wallet={activeWallet} />
 }
