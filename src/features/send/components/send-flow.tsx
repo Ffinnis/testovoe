@@ -67,7 +67,8 @@ export function SendFlow({
         toast.success(t("send.saveToAddressBook"))
         wantsSaveToBookRef.current = false
       }
-    } catch {
+    } catch (err) {
+      console.error("[SendFlow] transaction failed:", err)
       // Error handled by mutation state
     }
   }
