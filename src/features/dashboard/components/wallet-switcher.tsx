@@ -3,20 +3,18 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
-import { Plus, Settings, Trash2, Check, X } from "lucide-react"
+import { Plus, Settings, Trash2, Check, X, TriangleAlert } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer"
 import { Identicon } from "@/shared/components/address-display"
 import { truncateAddress } from "@/shared/lib/ton/address-utils"
 import { useWalletStore } from "@/shared/stores/wallet-store"
@@ -42,6 +40,7 @@ export function WalletSwitcher({ onClose }: WalletSwitcherProps) {
     id: string
     label: string
   } | null>(null)
+  const [deleteStep, setDeleteStep] = useState<1 | 2>(1)
   const [deleteConfirmText, setDeleteConfirmText] = useState("")
 
   const handleSwitch = (id: string) => {
@@ -63,11 +62,16 @@ export function WalletSwitcher({ onClose }: WalletSwitcherProps) {
     setRenameValue("")
   }
 
+  const resetDelete = () => {
+    setDeleteTarget(null)
+    setDeleteStep(1)
+    setDeleteConfirmText("")
+  }
+
   const handleDelete = () => {
     if (!deleteTarget) return
     removeWallet(deleteTarget.id)
-    setDeleteTarget(null)
-    setDeleteConfirmText("")
+    resetDelete()
 
     // If last wallet was deleted, redirect to create
     const remaining = wallets.filter((w) => w.id !== deleteTarget.id)
@@ -208,40 +212,83 @@ export function WalletSwitcher({ onClose }: WalletSwitcherProps) {
         </Button>
       </div>
 
-      {/* Delete confirmation */}
-      <AlertDialog
-        open={!!deleteTarget}
-        onOpenChange={(open) => {
-          if (!open) {
-            setDeleteTarget(null)
-            setDeleteConfirmText("")
-          }
-        }}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t("deleteWallet")}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {t("deleteConfirm", { name: deleteTarget?.label ?? "" })}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <Input
-            value={deleteConfirmText}
-            onChange={(e) => setDeleteConfirmText(e.target.value)}
-            placeholder={deleteTarget?.label ?? ""}
-          />
-          <AlertDialogFooter>
-            <AlertDialogCancel>{tCommon("cancel")}</AlertDialogCancel>
-            <AlertDialogAction
-              variant="destructive"
-              disabled={deleteConfirmText !== deleteTarget?.label}
-              onClick={handleDelete}
-            >
-              {t("deleteWallet")}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      {/* Delete confirmation bottom sheet */}
+      <Drawer open={!!deleteTarget} onOpenChange={(open) => !open && resetDelete()}>
+        <DrawerContent>
+          {deleteStep === 1 ? (
+            <>
+              <DrawerHeader className="items-center pt-6">
+                <div className="mb-2 flex size-12 items-center justify-center rounded-full bg-destructive/10">
+                  <TriangleAlert className="size-6 text-destructive" />
+                </div>
+                <DrawerTitle>{t("deleteWallet")}</DrawerTitle>
+                <DrawerDescription className="text-center">
+                  {t("deleteWarning")}
+                </DrawerDescription>
+              </DrawerHeader>
+
+              {deleteTarget && (
+                <div className="mx-4 flex items-center gap-3 rounded-lg border border-destructive/20 bg-destructive/5 px-3 py-3">
+                  <Identicon address={
+                    wallets.find((w) => w.id === deleteTarget.id)?.address ?? ""
+                  } size={36} />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-medium">{deleteTarget.label}</div>
+                    <div className="font-mono text-xs text-muted-foreground">
+                      {truncateAddress(
+                        wallets.find((w) => w.id === deleteTarget.id)?.address ?? ""
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <DrawerFooter>
+                <Button
+                  variant="destructive"
+                  size="lg"
+                  onClick={() => setDeleteStep(2)}
+                >
+                  {tCommon("continue")}
+                </Button>
+                <Button variant="outline" size="lg" onClick={resetDelete}>
+                  {tCommon("cancel")}
+                </Button>
+              </DrawerFooter>
+            </>
+          ) : (
+            <>
+              <DrawerHeader className="items-center pt-6">
+                <DrawerTitle>{t("deleteWallet")}</DrawerTitle>
+                <DrawerDescription className="text-center">
+                  {t("deleteConfirm", { name: deleteTarget?.label ?? "" })}
+                </DrawerDescription>
+              </DrawerHeader>
+              <div className="px-4">
+                <Input
+                  value={deleteConfirmText}
+                  onChange={(e) => setDeleteConfirmText(e.target.value)}
+                  placeholder={deleteTarget?.label ?? ""}
+                  autoFocus
+                />
+              </div>
+              <DrawerFooter>
+                <Button
+                  variant="destructive"
+                  size="lg"
+                  disabled={deleteConfirmText !== deleteTarget?.label}
+                  onClick={handleDelete}
+                >
+                  {t("deleteWallet")}
+                </Button>
+                <Button variant="outline" size="lg" onClick={() => setDeleteStep(1)}>
+                  {tCommon("back")}
+                </Button>
+              </DrawerFooter>
+            </>
+          )}
+        </DrawerContent>
+      </Drawer>
     </div>
   )
 }

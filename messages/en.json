@@ -9,6 +9,7 @@
     "copy": "Copy",
     "copied": "Copied!",
     "cancel": "Cancel",
+    "continue": "Continue",
     "confirm": "Confirm",
     "done": "Done",
     "back": "Back",
@@ -71,7 +72,8 @@
     "tabAll": "All",
     "tabSent": "Sent",
     "tabReceived": "Received",
-    "searchPlaceholder": "Search by address..."
+    "searchPlaceholder": "Search by address...",
+    "refresh": "Refresh"
   },
   "send": {
     "title": "Send TON",
@@ -123,6 +125,7 @@
     "manage": "Manage Wallets",
     "rename": "Rename",
     "deleteWallet": "Delete Wallet",
+    "deleteWarning": "This action cannot be undone. All wallet data will be permanently removed from this device.",
     "deleteConfirm": "Type \"{name}\" to confirm deletion",
     "lock": "Lock Wallet",
     "createNew": "Create New",
