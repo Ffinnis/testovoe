@@ -1,0 +1,320 @@
+<h2>Navigation Pattern: Routes vs Drawers</h2>
+<p class="subtitle">Which elements should be full pages vs overlays?</p>
+
+<div class="section">
+  <h3>Current: Everything is a Route</h3>
+  <div class="mockup">
+    <div class="mockup-header">Route-based (current PRD)</div>
+    <div class="mockup-body" style="padding: 20px; font-family: monospace; font-size: 12px;">
+      <div style="color: #888; margin-bottom: 12px;">Every action = full page navigation + bottom tab bar</div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="background: #2e1a2e; border: 1px solid #5a2a5a; padding: 4px 10px; border-radius: 4px; color: #c97fc9; min-width: 120px;">/dashboard</span>
+          <span style="color: #555;">Full page</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="background: #1a2e2e; border: 1px solid #2a5a5a; padding: 4px 10px; border-radius: 4px; color: #7fc9c9; min-width: 120px;">/send</span>
+          <span style="color: #555;">Full page (feels disconnected from dashboard)</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="background: #2e2e1a; border: 1px solid #5a5a2a; padding: 4px 10px; border-radius: 4px; color: #c9c97f; min-width: 120px;">/receive</span>
+          <span style="color: #555;">Full page (just address + QR, feels empty)</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="background: #1a1a2e; border: 1px solid #333; padding: 4px 10px; border-radius: 4px; color: #8a8aff; min-width: 120px;">/tx/:id</span>
+          <span style="color: #555;">Full page for transaction detail</span>
+        </div>
+      </div>
+      <div style="margin-top: 12px; padding: 8px; background: #1a1a1a; border-radius: 4px; color: #888; font-size: 11px;">
+        Feels like a website. Context lost between screens. Bottom tab bar needed.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Proposed: Dashboard-Centric with Drawers</h3>
+  <p class="subtitle">Dashboard is the single hub. Actions slide up as sheets.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+
+  <!-- Dashboard as hub -->
+  <div class="mockup">
+    <div class="mockup-header">Dashboard (the only wallet route)</div>
+    <div class="mockup-body" style="padding: 0; font-size: 12px; position: relative; min-height: 420px; overflow: hidden;">
+      <!-- Dashboard content -->
+      <div style="padding: 16px;">
+        <div style="text-align: center; margin-bottom: 6px;">
+          <div style="color: #888; font-size: 10px; font-family: monospace;">EQBk...9xWz</div>
+          <div style="font-size: 28px; font-weight: 700; margin: 4px 0;">12.5000</div>
+          <div style="color: #888; font-size: 12px; margin-bottom: 8px;">TON</div>
+        </div>
+        <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+          <div style="flex: 1; background: linear-gradient(135deg, #2563eb, #1d4ed8); padding: 10px; border-radius: 10px; text-align: center; font-weight: 600; font-size: 13px; cursor: pointer;">
+            <div style="font-size: 18px; margin-bottom: 2px;">&#8593;</div>
+            Send
+          </div>
+          <div style="flex: 1; background: linear-gradient(135deg, #059669, #047857); padding: 10px; border-radius: 10px; text-align: center; font-weight: 600; font-size: 13px; cursor: pointer;">
+            <div style="font-size: 18px; margin-bottom: 2px;">&#8595;</div>
+            Receive
+          </div>
+        </div>
+        <input class="mock-input" placeholder="Search by address..." style="font-size: 11px; margin-bottom: 10px;">
+        <div style="font-size: 11px; font-weight: 600; margin-bottom: 6px; color: #ccc;">Transactions</div>
+        <div style="border-top: 1px solid #222;">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #1a1a1a; cursor: pointer;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 4px;"><span style="color: #10b981;">&#8595;</span> <span style="color: #10b981; font-weight: 600;">+5.0 TON</span></div>
+              <div style="color: #666; font-size: 10px; font-family: monospace;">EQAx...4kPm</div>
+            </div>
+            <div style="color: #555; font-size: 10px;">2m ago</div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #1a1a1a; cursor: pointer;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 4px;"><span style="color: #ef4444;">&#8593;</span> <span style="color: #ef4444; font-weight: 600;">-2.3 TON</span></div>
+              <div style="color: #666; font-size: 10px; font-family: monospace;">EQCd...7nRt</div>
+            </div>
+            <div style="color: #555; font-size: 10px;">1h ago</div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #1a1a1a; opacity: 0.4;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 4px;"><span style="color: #10b981;">&#8595;</span> <span style="font-size: 11px; color: #666;">+0.001 TON</span></div>
+              <div style="color: #555; font-size: 9px;">Micro-transaction</div>
+            </div>
+            <div style="color: #444; font-size: 10px;">3h ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlays column -->
+  <div style="display: flex; flex-direction: column; gap: 16px;">
+
+    <!-- Send Drawer -->
+    <div class="mockup">
+      <div class="mockup-header">Send &rarr; Bottom Drawer (slides up)</div>
+      <div class="mockup-body" style="padding: 0; font-size: 12px; position: relative; min-height: 320px; overflow: hidden;">
+        <!-- Dimmed background -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 60px; background: #0a0a0a; opacity: 0.7; display: flex; align-items: center; justify-content: center;">
+          <div style="color: #444; font-size: 10px;">dashboard visible behind</div>
+        </div>
+        <!-- Drawer -->
+        <div style="position: absolute; bottom: 0; left: 0; right: 0; background: #151515; border-top: 1px solid #333; border-radius: 16px 16px 0 0; padding: 16px;">
+          <div style="width: 32px; height: 4px; background: #444; border-radius: 2px; margin: 0 auto 12px;"></div>
+          <div style="font-size: 15px; font-weight: 600; margin-bottom: 12px;">Send TON</div>
+          <div style="margin-bottom: 8px;">
+            <div style="font-size: 10px; color: #888; margin-bottom: 3px;">To</div>
+            <input class="mock-input" placeholder="Wallet address or paste" style="font-size: 11px;">
+          </div>
+          <div style="margin-bottom: 8px;">
+            <div style="font-size: 10px; color: #888; margin-bottom: 3px;">Amount</div>
+            <div style="position: relative;">
+              <input class="mock-input" placeholder="0.00" style="font-size: 11px; padding-right: 50px;">
+              <span style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: #555; font-size: 11px;">TON</span>
+            </div>
+          </div>
+          <div style="margin-bottom: 12px;">
+            <div style="font-size: 10px; color: #888; margin-bottom: 3px;">Comment (optional)</div>
+            <input class="mock-input" placeholder="Message..." style="font-size: 11px;">
+          </div>
+          <div style="background: linear-gradient(135deg, #2563eb, #1d4ed8); padding: 12px; border-radius: 10px; text-align: center; font-weight: 600; font-size: 13px; cursor: pointer;">
+            Review Transaction
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Receive Drawer -->
+    <div class="mockup">
+      <div class="mockup-header">Receive &rarr; Bottom Drawer</div>
+      <div class="mockup-body" style="padding: 0; font-size: 12px; position: relative; min-height: 280px; overflow: hidden;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 40px; background: #0a0a0a; opacity: 0.7; display: flex; align-items: center; justify-content: center;">
+          <div style="color: #444; font-size: 10px;">dashboard visible behind</div>
+        </div>
+        <div style="position: absolute; bottom: 0; left: 0; right: 0; background: #151515; border-top: 1px solid #333; border-radius: 16px 16px 0 0; padding: 16px;">
+          <div style="width: 32px; height: 4px; background: #444; border-radius: 2px; margin: 0 auto 12px;"></div>
+          <div style="font-size: 15px; font-weight: 600; text-align: center; margin-bottom: 12px;">Receive TON</div>
+          <div style="display: flex; justify-content: center; margin-bottom: 12px;">
+            <div style="width: 100px; height: 100px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #000; font-size: 10px; font-weight: 600;">QR Code</div>
+          </div>
+          <div style="background: #0a0a0a; border: 1px solid #222; border-radius: 8px; padding: 10px; font-family: monospace; font-size: 9px; text-align: center; word-break: break-all; margin-bottom: 10px;">
+            <span style="color: #8a8aff;">EQBK</span><span style="color: #c97fc9;">BbDw</span><span style="color: #7fc97f;">SoUf</span><span style="color: #c9b97f;">XT4i</span><span style="color: #ff8a8a;">oz5L</span><span style="color: #7fc9c9;">wDe-</span><span style="color: #8a8aff;">IJKg</span><span style="color: #c97fc9;">6Yrz</span><span style="color: #7fc97f;">jhPo</span><span style="color: #c9b97f;">-OTo</span><span style="color: #ff8a8a;">h0Z_</span><span style="color: #7fc9c9;">iNlu</span>
+          </div>
+          <div style="background: linear-gradient(135deg, #059669, #047857); padding: 12px; border-radius: 10px; text-align: center; font-weight: 600; font-size: 13px; cursor: pointer;">
+            Copy Address
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section" style="margin-top: 24px;">
+  <h3>Send Confirmation &rarr; Replaces Drawer Content (no new page)</h3>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
+
+    <!-- Confirmation step -->
+    <div class="mockup">
+      <div class="mockup-header">Step 2: Confirmation (same drawer, new content)</div>
+      <div class="mockup-body" style="padding: 16px; font-size: 12px;">
+        <div style="width: 32px; height: 4px; background: #444; border-radius: 2px; margin: 0 auto 12px;"></div>
+        <div style="font-size: 15px; font-weight: 600; margin-bottom: 14px;">Confirm Transaction</div>
+
+        <!-- Address with identicon -->
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding: 10px; background: #0a0a0a; border-radius: 8px; border: 1px solid #222;">
+          <!-- Simple identicon -->
+          <div style="width: 36px; height: 36px; border-radius: 8px; overflow: hidden; flex-shrink: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 1px;">
+            <div style="background: #2563eb;"></div><div style="background: #1a1a2e;"></div><div style="background: #2563eb;"></div><div style="background: #1a1a2e;"></div>
+            <div style="background: #1a1a2e;"></div><div style="background: #2563eb;"></div><div style="background: #1a1a2e;"></div><div style="background: #2563eb;"></div>
+            <div style="background: #2563eb;"></div><div style="background: #2563eb;"></div><div style="background: #1a1a2e;"></div><div style="background: #1a1a2e;"></div>
+            <div style="background: #1a1a2e;"></div><div style="background: #2563eb;"></div><div style="background: #2563eb;"></div><div style="background: #1a1a2e;"></div>
+          </div>
+          <div>
+            <div style="font-size: 10px; color: #888; margin-bottom: 2px;">Recipient</div>
+            <div style="font-family: monospace; font-size: 9px; word-break: break-all;">
+              <span style="color: #8a8aff;">EQBK</span><span style="color: #c97fc9;">BbDw</span><span style="color: #7fc97f;">SoUf</span><span style="color: #c9b97f;">XT4i</span><span style="color: #ff8a8a;">oz5L</span><span style="color: #7fc9c9;">wDe-</span><span style="color: #8a8aff;">IJKg</span><span style="color: #c97fc9;">6Yrz</span><span style="color: #7fc97f;">jhPo</span><span style="color: #c9b97f;">-OTo</span><span style="color: #ff8a8a;">h0Z_</span><span style="color: #7fc9c9;">iNlu</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1a1a1a;">
+          <span style="color: #888;">Amount</span>
+          <span style="font-weight: 600;">5.0 TON</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1a1a1a;">
+          <span style="color: #888;">Fee (est.)</span>
+          <span style="color: #888;">~0.005 TON</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; margin-bottom: 10px;">
+          <span style="color: #888;">Comment</span>
+          <span style="color: #ccc;">Thanks!</span>
+        </div>
+
+        <!-- P1 warning -->
+        <div style="background: #2e2a1a; border: 1px solid #5a4a2a; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+            <span style="color: #f59e0b;">&#9888;</span>
+            <span style="font-weight: 600; color: #f59e0b; font-size: 11px;">New Address</span>
+          </div>
+          <div style="color: #a89860; font-size: 10px;">You have never sent to this address. Verify carefully.</div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #2563eb, #1d4ed8); padding: 12px; border-radius: 10px; text-align: center; font-weight: 600; font-size: 13px; cursor: pointer;">
+          Confirm & Send
+        </div>
+      </div>
+    </div>
+
+    <!-- TX detail drawer -->
+    <div class="mockup">
+      <div class="mockup-header">Transaction Detail (tap from list)</div>
+      <div class="mockup-body" style="padding: 16px; font-size: 12px;">
+        <div style="width: 32px; height: 4px; background: #444; border-radius: 2px; margin: 0 auto 12px;"></div>
+        <div style="text-align: center; margin-bottom: 14px;">
+          <div style="font-size: 24px; font-weight: 700; color: #10b981;">+5.0 TON</div>
+          <div style="font-size: 11px; color: #888; margin-top: 2px;">Received</div>
+        </div>
+
+        <div style="background: #0a0a0a; border: 1px solid #222; border-radius: 8px; padding: 12px; margin-bottom: 12px;">
+          <div style="font-size: 10px; color: #888; margin-bottom: 4px;">From</div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 28px; height: 28px; border-radius: 6px; overflow: hidden; flex-shrink: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 1px;">
+              <div style="background: #10b981;"></div><div style="background: #1a1a2e;"></div><div style="background: #10b981;"></div><div style="background: #10b981;"></div>
+              <div style="background: #1a1a2e;"></div><div style="background: #10b981;"></div><div style="background: #1a1a2e;"></div><div style="background: #1a1a2e;"></div>
+              <div style="background: #10b981;"></div><div style="background: #1a1a2e;"></div><div style="background: #10b981;"></div><div style="background: #10b981;"></div>
+              <div style="background: #1a1a2e;"></div><div style="background: #10b981;"></div><div style="background: #1a1a2e;"></div><div style="background: #10b981;"></div>
+            </div>
+            <div style="font-family: monospace; font-size: 9px; word-break: break-all;">
+              <span style="color: #8a8aff;">EQAx</span><span style="color: #c97fc9;">mD2r</span><span style="color: #7fc97f;">K8Tp</span><span style="color: #c9b97f;">vNQe</span><span style="color: #ff8a8a;">3bYz</span><span style="color: #7fc9c9;">uW0A</span><span style="color: #8a8aff;">JfHn</span><span style="color: #c97fc9;">R9Ls</span><span style="color: #7fc97f;">oC5x</span><span style="color: #c9b97f;">Gq1V</span><span style="color: #ff8a8a;">eP4k</span><span style="color: #7fc9c9;">Pm0d</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; padding: 6px 0; font-size: 11px; border-bottom: 1px solid #1a1a1a;">
+          <span style="color: #888;">Date</span>
+          <span>Mar 31, 2026, 14:23</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 0; font-size: 11px; border-bottom: 1px solid #1a1a1a;">
+          <span style="color: #888;">Fee</span>
+          <span>0.004 TON</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 0; font-size: 11px; border-bottom: 1px solid #1a1a1a;">
+          <span style="color: #888;">Status</span>
+          <span style="color: #10b981;">Confirmed</span>
+        </div>
+        <div style="padding: 6px 0; font-size: 11px;">
+          <span style="color: #888;">Comment</span>
+          <div style="color: #ccc; margin-top: 2px;">Test transfer</div>
+        </div>
+
+        <div style="margin-top: 12px; text-align: center;">
+          <span style="color: #2563eb; font-size: 11px; cursor: pointer; text-decoration: underline;">View on Explorer &#8599;</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section" style="margin-top: 24px;">
+  <h3>Revised Navigation Map</h3>
+  <div class="mockup">
+    <div class="mockup-header">Routes vs Drawers (final)</div>
+    <div class="mockup-body" style="padding: 20px; font-family: monospace; font-size: 12px; line-height: 2.2;">
+      <div style="margin-bottom: 12px;">
+        <span style="color: #888; font-size: 10px; text-transform: uppercase; letter-spacing: 1px;">Routes (full pages):</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="background: #1a1a2e; border: 1px solid #333; padding: 4px 10px; border-radius: 4px; color: #e0e0e0; min-width: 160px;">/</span>
+          <span style="color: #666;">Landing &rarr; redirect</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="background: #1a2e1a; border: 1px solid #2a5a2a; padding: 4px 10px; border-radius: 4px; color: #7fc97f; min-width: 160px;">/create</span>
+          <span style="color: #666;">Multi-step onboarding</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="background: #2e2a1a; border: 1px solid #5a4a2a; padding: 4px 10px; border-radius: 4px; color: #c9b97f; min-width: 160px;">/import</span>
+          <span style="color: #666;">Multi-step onboarding</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="background: #2e1a2e; border: 1px solid #5a2a5a; padding: 4px 10px; border-radius: 4px; color: #c97fc9; min-width: 160px;">/dashboard</span>
+          <span style="color: #666;">The single wallet screen (hub)</span>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 12px;">
+        <span style="color: #888; font-size: 10px; text-transform: uppercase; letter-spacing: 1px;">Drawers / Sheets (overlays on dashboard):</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="background: #1a2e2e; border: 1px dashed #2a5a5a; padding: 4px 10px; border-radius: 4px; color: #7fc9c9; min-width: 160px;">Send drawer</span>
+          <span style="color: #666;">Form &rarr; slides to confirmation &rarr; slides to result</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="background: #2e2e1a; border: 1px dashed #5a5a2a; padding: 4px 10px; border-radius: 4px; color: #c9c97f; min-width: 160px;">Receive drawer</span>
+          <span style="color: #666;">QR + address + copy</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="background: #1a1a2e; border: 1px dashed #333; padding: 4px 10px; border-radius: 4px; color: #8a8aff; min-width: 160px;">TX detail drawer</span>
+          <span style="color: #666;">Tap any transaction &rarr; slides up</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="background: #2e1a1a; border: 1px dashed #5a2a2a; padding: 4px 10px; border-radius: 4px; color: #ff8a8a; min-width: 160px;">Address book dialog</span>
+          <span style="color: #666;">Manage saved addresses (modal)</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="background: #2e1a1a; border: 1px dashed #5a2a2a; padding: 4px 10px; border-radius: 4px; color: #ff8a8a; min-width: 160px;">P2 warning dialog</span>
+          <span style="color: #666;">Similar address alert (AlertDialog, blocking)</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px; padding: 10px; background: #0a1a0a; border: 1px solid #1a3a1a; border-radius: 6px; font-size: 11px; color: #7fc97f; font-family: sans-serif;">
+        Result: No bottom tab bar needed. Dashboard is the hub. Send/Receive are actions, not destinations. Feels like a native app.
+      </div>
+    </div>
+  </div>
+</div>

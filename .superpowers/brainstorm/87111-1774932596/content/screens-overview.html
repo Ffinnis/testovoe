@@ -1,0 +1,213 @@
+<h2>Screen Map & User Flows</h2>
+<p class="subtitle">5 screens, 2 entry points, bottom tab navigation</p>
+
+<div class="section">
+  <h3>Flow Diagram</h3>
+  <div class="mockup">
+    <div class="mockup-header">User Journey</div>
+    <div class="mockup-body" style="padding: 24px; font-family: monospace; font-size: 13px; line-height: 2; background: #0a0a0a;">
+      <div style="color: #888; margin-bottom: 8px;">First visit:</div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <span style="background: #1a1a2e; border: 1px solid #333; padding: 6px 12px; border-radius: 6px; color: #e0e0e0;">/ (landing)</span>
+        <span style="color: #555;">&rarr;</span>
+        <span style="background: #1a2e1a; border: 1px solid #2a5a2a; padding: 6px 12px; border-radius: 6px; color: #7fc97f;">/create</span>
+        <span style="color: #555;">or</span>
+        <span style="background: #2e2a1a; border: 1px solid #5a4a2a; padding: 6px 12px; border-radius: 6px; color: #c9b97f;">/import</span>
+      </div>
+      <div style="color: #888; margin: 12px 0 8px;">After wallet exists:</div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <span style="background: #1a1a2e; border: 1px solid #333; padding: 6px 12px; border-radius: 6px; color: #e0e0e0;">/ (landing)</span>
+        <span style="color: #555;">&rarr;</span>
+        <span style="background: #1a1a2e; border: 1px solid #4a4aff; padding: 6px 12px; border-radius: 6px; color: #8a8aff;">password unlock</span>
+        <span style="color: #555;">&rarr;</span>
+        <span style="background: #2e1a2e; border: 1px solid #5a2a5a; padding: 6px 12px; border-radius: 6px; color: #c97fc9;">/dashboard</span>
+      </div>
+      <div style="color: #888; margin: 12px 0 8px;">Tab navigation (after unlock):</div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <span style="background: #2e1a2e; border: 1px solid #5a2a5a; padding: 6px 12px; border-radius: 6px; color: #c97fc9;">/dashboard</span>
+        <span style="color: #555;">&harr;</span>
+        <span style="background: #1a2e2e; border: 1px solid #2a5a5a; padding: 6px 12px; border-radius: 6px; color: #7fc9c9;">/send</span>
+        <span style="color: #555;">&harr;</span>
+        <span style="background: #2e2e1a; border: 1px solid #5a5a2a; padding: 6px 12px; border-radius: 6px; color: #c9c97f;">/receive</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Screen Wireframes</h3>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+
+    <!-- Create Wallet -->
+    <div class="mockup">
+      <div class="mockup-header">/create</div>
+      <div class="mockup-body" style="padding: 16px; font-size: 12px;">
+        <div style="text-align: center; margin-bottom: 12px;">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Create New Wallet</div>
+          <div style="color: #888; font-size: 11px;">Step 1 of 3</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 12px;">
+          <div style="background: #1a1a2e; padding: 4px; border-radius: 4px; text-align: center; font-size: 10px; color: #8a8aff;">1. apple</div>
+          <div style="background: #1a1a2e; padding: 4px; border-radius: 4px; text-align: center; font-size: 10px; color: #8a8aff;">2. brave</div>
+          <div style="background: #1a1a2e; padding: 4px; border-radius: 4px; text-align: center; font-size: 10px; color: #8a8aff;">3. crane</div>
+          <div style="background: #1a1a2e; padding: 4px; border-radius: 4px; text-align: center; font-size: 10px; color: #8a8aff;">4. delta</div>
+          <div style="background: #1a1a2e; padding: 4px; border-radius: 4px; text-align: center; font-size: 10px; color: #8a8aff;">5. eagle</div>
+          <div style="background: #1a1a2e; padding: 4px; border-radius: 4px; text-align: center; font-size: 10px; color: #8a8aff;">6. flame</div>
+          <div style="background: #1a1a2e; padding: 4px; border-radius: 4px; text-align: center; font-size: 10px; color: #8a8aff; opacity: 0.5;">...</div>
+          <div style="background: #1a1a2e; padding: 4px; border-radius: 4px; text-align: center; font-size: 10px; color: #8a8aff; opacity: 0.5;">...</div>
+          <div style="background: #1a1a2e; padding: 4px; border-radius: 4px; text-align: center; font-size: 10px; color: #8a8aff;">24. zebra</div>
+        </div>
+        <div style="color: #ff8a8a; font-size: 10px; text-align: center; margin-bottom: 8px;">Write these words down. You will need them to recover your wallet.</div>
+        <div class="mock-button" style="font-size: 11px;">Continue to Verification</div>
+        <div style="color: #888; font-size: 10px; text-align: center; margin-top: 8px;">Step 2: Verify 3 words &rarr; Step 3: Set password</div>
+      </div>
+    </div>
+
+    <!-- Import Wallet -->
+    <div class="mockup">
+      <div class="mockup-header">/import</div>
+      <div class="mockup-body" style="padding: 16px; font-size: 12px;">
+        <div style="text-align: center; margin-bottom: 12px;">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Import Wallet</div>
+          <div style="color: #888; font-size: 11px;">Enter your 24-word phrase</div>
+        </div>
+        <div style="background: #111; border: 1px solid #333; border-radius: 6px; padding: 8px; margin-bottom: 8px; min-height: 60px; font-size: 10px; color: #666;">
+          Paste all 24 words separated by spaces...
+        </div>
+        <div style="color: #888; font-size: 10px; margin-bottom: 8px;">Auto-detects wallet version (V5, V4, V3)</div>
+        <div class="mock-button" style="font-size: 11px;">Validate & Continue</div>
+        <div style="color: #888; font-size: 10px; text-align: center; margin-top: 8px;">Next: Set password</div>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="mockup">
+      <div class="mockup-header">/dashboard</div>
+      <div class="mockup-body" style="padding: 16px; font-size: 12px;">
+        <div style="text-align: center; margin-bottom: 8px;">
+          <div style="color: #888; font-size: 10px; font-family: monospace;">EQBk...9xWz</div>
+          <div style="font-size: 24px; font-weight: 700; margin: 4px 0;">12.5000 TON</div>
+        </div>
+        <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+          <div class="mock-button" style="flex: 1; font-size: 11px; background: #2a5a2a;">Send</div>
+          <div class="mock-button" style="flex: 1; font-size: 11px; background: #2a2a5a;">Receive</div>
+        </div>
+        <input class="mock-input" placeholder="Search by address..." style="font-size: 11px; margin-bottom: 8px;">
+        <div style="font-size: 11px; font-weight: 600; margin-bottom: 6px;">Recent Transactions</div>
+        <div style="border-top: 1px solid #222;">
+          <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #1a1a1a;">
+            <span style="color: #7fc97f;">+5.0 TON</span>
+            <span style="color: #888; font-size: 10px;">EQAx...4kPm</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #1a1a1a;">
+            <span style="color: #ff8a8a;">-2.3 TON</span>
+            <span style="color: #888; font-size: 10px;">EQCd...7nRt</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #1a1a1a; opacity: 0.4;">
+            <span style="color: #7fc97f; font-size: 10px;">+0.001 TON</span>
+            <span style="color: #666; font-size: 9px;">Micro-tx</span>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-around; border-top: 1px solid #333; margin-top: 8px; padding-top: 8px; font-size: 10px; color: #888;">
+          <span style="color: #c97fc9;">Dashboard</span>
+          <span>Send</span>
+          <span>Receive</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Send -->
+    <div class="mockup">
+      <div class="mockup-header">/send</div>
+      <div class="mockup-body" style="padding: 16px; font-size: 12px;">
+        <div style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">Send TON</div>
+        <div style="margin-bottom: 8px;">
+          <div style="font-size: 10px; color: #888; margin-bottom: 2px;">Recipient Address</div>
+          <input class="mock-input" placeholder="EQ... or UQ..." style="font-size: 11px;">
+        </div>
+        <div style="margin-bottom: 8px;">
+          <div style="font-size: 10px; color: #888; margin-bottom: 2px;">Amount (TON)</div>
+          <input class="mock-input" placeholder="0.00" style="font-size: 11px;">
+        </div>
+        <div style="margin-bottom: 12px;">
+          <div style="font-size: 10px; color: #888; margin-bottom: 2px;">Comment (optional)</div>
+          <input class="mock-input" placeholder="Message..." style="font-size: 11px;">
+        </div>
+        <div style="background: #2e2a1a; border: 1px solid #5a4a2a; border-radius: 6px; padding: 8px; margin-bottom: 8px; font-size: 10px; color: #c9b97f;">
+          &#9888; First-time address. Verify carefully.
+        </div>
+        <div class="mock-button" style="font-size: 11px;">Review Transaction</div>
+        <div style="display: flex; justify-content: space-around; border-top: 1px solid #333; margin-top: 12px; padding-top: 8px; font-size: 10px; color: #888;">
+          <span>Dashboard</span>
+          <span style="color: #7fc9c9;">Send</span>
+          <span>Receive</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Receive -->
+    <div class="mockup">
+      <div class="mockup-header">/receive</div>
+      <div class="mockup-body" style="padding: 16px; font-size: 12px;">
+        <div style="font-size: 14px; font-weight: 600; text-align: center; margin-bottom: 12px;">Receive TON</div>
+        <div style="display: flex; justify-content: center; margin-bottom: 12px;">
+          <div style="width: 120px; height: 120px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #000; font-size: 10px; font-weight: 600;">
+            QR Code
+          </div>
+        </div>
+        <div style="background: #111; border: 1px solid #333; border-radius: 6px; padding: 8px; font-family: monospace; font-size: 9px; text-align: center; word-break: break-all; margin-bottom: 8px;">
+          <span style="color: #8a8aff;">EQBK</span><span style="color: #c97fc9;">BbDw</span><span style="color: #7fc97f;">SoUf</span><span style="color: #c9b97f;">XT4i</span><span style="color: #ff8a8a;">oz5L</span><span style="color: #7fc9c9;">wDe-</span><span style="color: #8a8aff;">IJKg</span><span style="color: #c97fc9;">6Yrz</span><span style="color: #7fc97f;">jhPo</span><span style="color: #c9b97f;">-OTo</span><span style="color: #ff8a8a;">h0Z_</span><span style="color: #7fc9c9;">iNlu</span>
+        </div>
+        <div class="mock-button" style="font-size: 11px;">Copy Address</div>
+        <div style="display: flex; justify-content: space-around; border-top: 1px solid #333; margin-top: 12px; padding-top: 8px; font-size: 10px; color: #888;">
+          <span>Dashboard</span>
+          <span>Send</span>
+          <span style="color: #c9c97f;">Receive</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section">
+  <h3>Security Warnings (Send Confirmation)</h3>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+
+    <!-- First-time warning -->
+    <div class="mockup">
+      <div class="mockup-header">P1: First-time address (yellow, non-blocking)</div>
+      <div class="mockup-body" style="padding: 16px; font-size: 12px;">
+        <div style="background: #2e2a1a; border: 1px solid #5a4a2a; border-radius: 6px; padding: 12px;">
+          <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+            <span style="font-size: 16px;">&#9888;</span>
+            <span style="font-weight: 600; color: #c9b97f;">New Address</span>
+          </div>
+          <div style="color: #a89860; font-size: 11px;">You have never sent to this address before. Please verify it carefully with the recipient.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Similar address warning -->
+    <div class="mockup">
+      <div class="mockup-header">P2: Similar address detected (red, blocking)</div>
+      <div class="mockup-body" style="padding: 16px; font-size: 12px;">
+        <div style="background: #2e1a1a; border: 1px solid #5a2a2a; border-radius: 6px; padding: 12px;">
+          <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+            <span style="font-size: 16px;">&#9888;</span>
+            <span style="font-weight: 600; color: #ff6b6b;">Possible Address Poisoning</span>
+          </div>
+          <div style="color: #cc8888; font-size: 11px; margin-bottom: 8px;">This address looks similar to a known contact but is NOT the same.</div>
+          <div style="font-family: monospace; font-size: 10px; margin-bottom: 4px;">
+            <span style="color: #888;">You entered: </span><span style="color: #7fc97f;">EQBK</span>BbDw...<span style="color: #ff6b6b; font-weight: bold;">Xz4q</span>
+          </div>
+          <div style="font-family: monospace; font-size: 10px; margin-bottom: 8px;">
+            <span style="color: #888;">Known addr: </span><span style="color: #7fc97f;">EQBK</span>BbDw...<span style="color: #7fc97f;">iNlu</span>
+          </div>
+          <div class="mock-button" style="font-size: 11px; background: #5a2a2a;">I Understand the Risk</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
