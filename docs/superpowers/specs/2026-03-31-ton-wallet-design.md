@@ -39,22 +39,114 @@ Supports multiple independent wallets per user, each fully isolated with its own
 
 ### 3.1 Rendering Strategy
 
-- **SSG shell**: Root layout (fonts, metadata, theme) is statically generated for fast initial load.
-- **CSR wallet logic**: All wallet-interactive components are Client Components (`"use client"`). TON SDK imports are isolated to a service layer, only imported from client components to avoid SSR issues with Node.js crypto/Buffer.
+**SSR-first with client components at the leaves.**
+
+Next.js App Router is Server Components by default — we work with that, not against it.
+
+#### What renders on the server:
+- **Root layout** (`layout.tsx`): fonts, metadata, theme, `QueryClientProvider` wrapper
+- **Page components** (`dashboard/page.tsx`, `create/page.tsx`, etc.): full page structure, headings, card containers, Suspense boundaries
+- **Static UI**: navigation, button placements, empty states, skeletons
+
+#### What renders on the client (`"use client"`):
+Only the leaf components that need browser APIs, interactivity, or TON SDK:
+- `BalanceCard` — needs TanStack Query (`useSuspenseQuery`)
+- `TransactionList` — needs TanStack Query + search state
+- `SendForm`, `SendConfirmation` — needs wallet state + @ton/crypto for signing
+- `MnemonicGrid`, `WordVerification` — needs @ton/crypto
+- `WalletSwitcher` — needs Zustand store
+- `ResponsiveModal` — needs `useState` + media query
+
+#### TanStack Query SSR integration:
+
+Provider setup with singleton pattern:
+```typescript
+// shared/lib/get-query-client.ts
+import { isServer, QueryClient } from '@tanstack/react-query'
+
+function makeQueryClient() {
+  return new QueryClient({
+    defaultOptions: {
+      queries: { staleTime: 60 * 1000 },
+    },
+  })
+}
+
+let browserQueryClient: QueryClient | undefined
+
+export function getQueryClient() {
+  if (isServer) return makeQueryClient()
+  if (!browserQueryClient) browserQueryClient = makeQueryClient()
+  return browserQueryClient
+}
+```
+
+Page-level Suspense boundaries for streaming:
+```typescript
+// app/(wallet)/dashboard/page.tsx — Server Component
+import { Suspense } from 'react'
+import { BalanceCard } from '@/features/dashboard/components/balance-card'
+import { TransactionList } from '@/features/dashboard/components/transaction-list'
+import { BalanceSkeleton, TransactionsSkeleton } from './skeletons'
+
+export default function DashboardPage() {
+  return (
+    <div>
+      <Suspense fallback={<BalanceSkeleton />}>
+        <BalanceCard />
+      </Suspense>
+      <Suspense fallback={<TransactionsSkeleton />}>
+        <TransactionList />
+      </Suspense>
+    </div>
+  )
+}
+```
+
+Client components use `useSuspenseQuery` for Suspense-compatible data fetching:
+```typescript
+// features/dashboard/components/balance-card.tsx — Client Component
+'use client'
+import { useSuspenseQuery } from '@tanstack/react-query'
+
+export function BalanceCard() {
+  const { data: balance } = useSuspenseQuery({
+    queryKey: ['balance', address],
+    queryFn: () => getBalance(address),
+    refetchInterval: 10_000, // poll after hydration
+  })
+  // ...
+}
+```
+
+**Note**: Since wallet data depends on client-side state (active wallet from Zustand, session key from sessionStorage), we cannot prefetch on the server via `queryClient.prefetchQuery()`. Instead, client components fetch on mount via `useSuspenseQuery`, wrapped in server-rendered Suspense boundaries that show skeletons until data arrives. TanStack Query then manages polling on the client.
+
+#### Dynamic imports for @ton/crypto:
+Components that directly import `@ton/crypto` (which needs Buffer polyfill) use `next/dynamic` with `ssr: false` — this is surgical, applied only to mnemonic generation and signing components, not blanket across the app.
+
+```typescript
+const MnemonicGrid = dynamic(
+  () => import('@/features/wallet/create/components/mnemonic-grid'),
+  { ssr: false, loading: () => <MnemonicSkeleton /> }
+)
+```
 
 ### 3.2 Directory Structure
 
 ```
 src/
   app/
-    layout.tsx                    # Server Component — shell, fonts, metadata
+    layout.tsx                    # Server Component — shell, fonts, metadata, Providers
+    providers.tsx                 # "use client" — QueryClientProvider + Zustand hydration
     page.tsx                      # Entry: redirect to /create or /dashboard
     (auth)/
-      create/page.tsx             # Create wallet (multi-step)
-      import/page.tsx             # Import wallet (multi-step)
+      create/page.tsx             # Server Component — page structure + dynamic client stepper
+      import/page.tsx             # Server Component — page structure + dynamic client form
     (wallet)/
-      layout.tsx                  # Client Component — auth guard
-      dashboard/page.tsx          # The single wallet hub
+      layout.tsx                  # Server Component — wallet layout with auth guard wrapper
+      dashboard/
+        page.tsx                  # Server Component — Suspense boundaries around client components
+        skeletons.tsx             # Server-rendered loading skeletons
 
   features/
     wallet/
@@ -82,6 +174,7 @@ src/
         client.ts                 # TonClient singleton (testnet)
         address-utils.ts          # Validation, normalization, similarity detection
       crypto-storage.ts           # AES-256-GCM encrypt/decrypt (Web Crypto API)
+      get-query-client.ts         # QueryClient singleton (SSR-safe)
     stores/
       wallet-store.ts             # Zustand — persisted client state
     hooks/
