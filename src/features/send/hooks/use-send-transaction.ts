@@ -10,6 +10,7 @@ import {
 } from "@/shared/lib/crypto-storage"
 import { getTonClient } from "@/shared/lib/ton/client"
 import { normalizeTonError } from "@/shared/lib/ton/errors"
+import { withRetry } from "@/shared/lib/ton/retry"
 import { useWalletStore, type WalletEntry } from "@/shared/stores/wallet-store"
 
 interface SendParams {
@@ -65,12 +66,14 @@ async function sendTransaction(
           },
         })
         const opened = client.open(contract)
-        sendArgs.seqno = await opened.getSeqno()
-        await opened.sendTransfer({
-          ...sendArgs,
-          authType: "external",
-          sendMode: SendMode.PAY_GAS_SEPARATELY | SendMode.IGNORE_ERRORS,
-        })
+        sendArgs.seqno = await withRetry(() => opened.getSeqno())
+        await withRetry(() =>
+          opened.sendTransfer({
+            ...sendArgs,
+            authType: "external",
+            sendMode: SendMode.PAY_GAS_SEPARATELY | SendMode.IGNORE_ERRORS,
+          }),
+        )
         break
       }
       case "v4": {
@@ -79,8 +82,8 @@ async function sendTransaction(
           workchain: 0,
         })
         const opened = client.open(contract)
-        sendArgs.seqno = await opened.getSeqno()
-        await opened.sendTransfer(sendArgs)
+        sendArgs.seqno = await withRetry(() => opened.getSeqno())
+        await withRetry(() => opened.sendTransfer(sendArgs))
         break
       }
       case "v3r2": {
@@ -89,8 +92,8 @@ async function sendTransaction(
           workchain: 0,
         })
         const opened = client.open(contract)
-        sendArgs.seqno = await opened.getSeqno()
-        await opened.sendTransfer(sendArgs)
+        sendArgs.seqno = await withRetry(() => opened.getSeqno())
+        await withRetry(() => opened.sendTransfer(sendArgs))
         break
       }
     }

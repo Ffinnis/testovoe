@@ -40,7 +40,7 @@ describe("SendResult", () => {
 
   it("does not report success when the first history fetch only loads older transactions", () => {
     const { rerender } = renderWithProviders(
-      <SendResult error={null} submission={submission} onDone={() => {}} />,
+      <SendResult error={null} submission={submission} onRetry={() => {}} onDone={() => {}} isRetrying={false} />,
     )
 
     expect(screen.getByText("Submitting...")).toBeInTheDocument()
@@ -59,7 +59,7 @@ describe("SendResult", () => {
 
     mockUseTransactions.mockReturnValue({ data: [olderTransaction] })
     rerender(
-      <SendResult error={null} submission={submission} onDone={() => {}} />,
+      <SendResult error={null} submission={submission} onRetry={() => {}} onDone={() => {}} isRetrying={false} />,
     )
 
     expect(screen.getByText("Submitting...")).toBeInTheDocument()
@@ -68,7 +68,7 @@ describe("SendResult", () => {
 
   it("reports success once a matching outgoing transaction appears", () => {
     const { rerender } = renderWithProviders(
-      <SendResult error={null} submission={submission} onDone={() => {}} />,
+      <SendResult error={null} submission={submission} onRetry={() => {}} onDone={() => {}} isRetrying={false} />,
     )
 
     const confirmedTransaction: ParsedTransaction = {
@@ -85,7 +85,7 @@ describe("SendResult", () => {
 
     mockUseTransactions.mockReturnValue({ data: [confirmedTransaction] })
     rerender(
-      <SendResult error={null} submission={submission} onDone={() => {}} />,
+      <SendResult error={null} submission={submission} onRetry={() => {}} onDone={() => {}} isRetrying={false} />,
     )
 
     expect(screen.getByText("Transaction Sent")).toBeInTheDocument()

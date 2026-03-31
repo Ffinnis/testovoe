@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { useTranslations } from "next-intl"
-import { CheckCircle2, AlertCircle, Loader2 } from "lucide-react"
+import { CheckCircle2, AlertCircle, Loader2, RotateCcw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useTransactions } from "@/features/dashboard/hooks/use-transactions"
 import { useQueryClient } from "@tanstack/react-query"
@@ -20,10 +20,18 @@ export interface SendSubmission {
 interface SendResultProps {
   error?: Error | null
   submission: SendSubmission | null
+  onRetry: () => void
   onDone: () => void
+  isRetrying: boolean
 }
 
-export function SendResult({ error, submission, onDone }: SendResultProps) {
+export function SendResult({
+  error,
+  submission,
+  onRetry,
+  onDone,
+  isRetrying,
+}: SendResultProps) {
   const t = useTranslations()
   const queryClient = useQueryClient()
   const { data: transactions } = useTransactions()
@@ -33,9 +41,15 @@ export function SendResult({ error, submission, onDone }: SendResultProps) {
   const pollStartRef = useRef(Date.now())
 
   useEffect(() => {
-    setStatus(error ? "error" : "submitting")
-    pollStartRef.current = Date.now()
-  }, [error, submission])
+    if (isRetrying) {
+      setStatus("submitting")
+      pollStartRef.current = Date.now()
+    } else if (error) {
+      setStatus("error")
+    } else if (!submission) {
+      setStatus("submitting")
+    }
+  }, [error, submission, isRetrying])
 
   useEffect(() => {
     if (status !== "submitting") return
@@ -48,7 +62,7 @@ export function SendResult({ error, submission, onDone }: SendResultProps) {
         setStatus("timeout")
         clearInterval(interval)
       }
-    }, 3_000)
+    }, 5_000)
 
     return () => clearInterval(interval)
   }, [status, queryClient])
@@ -96,7 +110,19 @@ export function SendResult({ error, submission, onDone }: SendResultProps) {
         </>
       )}
 
-      {status !== "submitting" && (
+      {status === "error" && (
+        <div className="mt-2 flex w-full gap-3">
+          <Button variant="outline" onClick={onDone} className="flex-1">
+            {t("common.done")}
+          </Button>
+          <Button onClick={onRetry} className="flex-1">
+            <RotateCcw className="mr-2 size-4" />
+            {t("common.retry")}
+          </Button>
+        </div>
+      )}
+
+      {(status === "success" || status === "timeout") && (
         <Button onClick={onDone} className="mt-2 w-full">
           {t("common.done")}
         </Button>

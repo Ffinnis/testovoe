@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useRef } from "react"
 import { toast } from "sonner"
 import { useTranslations } from "next-intl"
 import { toNano } from "@ton/core"
@@ -30,6 +30,7 @@ export function SendFlow({
   const [step, setStep] = useState<Step>("form")
   const [formData, setFormData] = useState<SendFormData | null>(null)
   const [submission, setSubmission] = useState<SendSubmission | null>(null)
+  const wantsSaveToBookRef = useRef(false)
 
   const mutation = useSendTransaction()
 
@@ -38,14 +39,10 @@ export function SendFlow({
     setStep("confirm")
   }
 
-  const handleConfirm = async (saveToAddressBook: boolean) => {
-    if (!formData || !activeWallet) return
-
-    const nextSubmission: SendSubmission = {
-      address: formData.address,
-      amount: toNano(formData.amount),
-      comment: formData.comment || undefined,
-      submittedAt: Date.now(),
+  const executeSend = async () => {
+    if (!formData || !activeWallet) {
+      toast.error(t("common.error"))
+      return
     }
 
     try {
@@ -54,27 +51,43 @@ export function SendFlow({
         amount: formData.amount,
         comment: formData.comment || undefined,
       })
-      setSubmission(nextSubmission)
+      setSubmission({
+        address: formData.address,
+        amount: toNano(formData.amount),
+        comment: formData.comment || undefined,
+        submittedAt: Date.now(),
+      })
 
-      if (saveToAddressBook) {
+      if (wantsSaveToBookRef.current) {
         addAddressBookEntry(activeWallet.id, {
           address: formData.address,
           label: formData.address.slice(0, 8) + "...",
           lastUsed: Date.now(),
         })
         toast.success(t("send.saveToAddressBook"))
+        wantsSaveToBookRef.current = false
       }
     } catch {
       // Error handled by mutation state
     }
+  }
 
+  const handleConfirm = async (saveToAddressBook: boolean) => {
+    wantsSaveToBookRef.current = saveToAddressBook
+    await executeSend()
     setStep("result")
+  }
+
+  const handleRetry = async () => {
+    mutation.reset()
+    await executeSend()
   }
 
   const handleDone = () => {
     setStep("form")
     setFormData(null)
     setSubmission(null)
+    wantsSaveToBookRef.current = false
     mutation.reset()
     onClose()
   }
@@ -102,7 +115,9 @@ export function SendFlow({
         <SendResult
           error={mutation.error}
           submission={submission}
+          onRetry={handleRetry}
           onDone={handleDone}
+          isRetrying={mutation.isPending}
         />
       )
   }
