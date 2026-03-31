@@ -228,45 +228,45 @@
 
 ### Task 21: Receive Overlay
 
-- [ ] Create `src/features/receive/components/receive-content.tsx` — QR code (`ton://transfer/<address>`), full color-chunked address, identicon, Copy button (with toast), Share button (Web Share API)
+- [x] Create `src/features/receive/components/receive-content.tsx` — QR code (`ton://transfer/<address>`), full color-chunked address, identicon, Copy button (with toast), Share button (Web Share API)
 
-- [ ] Wire into DashboardContent receive modal
+- [x] Wire into DashboardContent receive modal
 
-- [ ] Commit
+- [x] Commit
 
 ### Task 22: Send Flow
 
-- [ ] Create `src/features/send/lib/send-validation.ts` — `validateSendForm` (address valid, amount &gt; 0, amount ≤ balance - fee, self-send warning), `checkAddressSecurity` (known/unknown P1 + similarity P2)
+- [x] Create `src/features/send/lib/send-validation.ts` — `validateSendForm` (address valid, amount &gt; 0, amount ≤ balance - fee, self-send warning), `checkAddressSecurity` (known/unknown P1 + similarity P2)
 
-- [ ] Create `src/features/send/hooks/use-send-transaction.ts` — `useMutation`, decrypt mnemonic → derive keys → build transfer → `sendTransfer` → invalidate balance/tx queries. Clear secret key after send.
+- [x] Create `src/features/send/hooks/use-send-transaction.ts` — `useMutation`, decrypt mnemonic → derive keys → build transfer → `sendTransfer` → invalidate balance/tx queries. Clear secret key after send.
 
-- [ ] Create `src/features/send/components/send-form.tsx` — address input, amount input (with available balance), comment, "Pick from Address Book" link, validation errors, "Review" button
+- [x] Create `src/features/send/components/send-form.tsx` — address input, amount input (with available balance), comment, "Pick from Address Book" link, validation errors, "Review" button
 
-- [ ] Create `src/features/send/components/send-confirmation.tsx` — full address with identicon (P3), amount, fee, comment, P1 known/unknown badge/warning, P2 SimilarAddressDialog if triggered, "Save to Address Book" checkbox, Confirm button
+- [x] Create `src/features/send/components/send-confirmation.tsx` — full address with identicon (P3), amount, fee, comment, P1 known/unknown badge/warning, P2 SimilarAddressDialog if triggered, "Save to Address Book" checkbox, Confirm button
 
-- [ ] Create `src/features/send/components/send-result.tsx` — spinner → success/timeout/error states, Done button
+- [x] Create `src/features/send/components/send-result.tsx` — spinner → success/timeout/error states, Done button
 
-- [ ] Create `src/features/send/components/send-flow.tsx` — assembles form → confirm → result steps
+- [x] Create `src/features/send/components/send-flow.tsx` — assembles form → confirm → result steps
 
-- [ ] Wire into DashboardContent send modal
+- [x] Wire into DashboardContent send modal
 
-- [ ] Commit
+- [x] Commit
 
 ### Task 23: Wallet Switcher
 
-- [ ] Create `src/features/dashboard/components/wallet-switcher.tsx` — list wallets (identicon + label + truncated address, active highlighted), tap to switch, "Add Wallet" (→ /create or /import), "Manage" mode (rename, delete with name-confirmation)
+- [x] Create `src/features/dashboard/components/wallet-switcher.tsx` — list wallets (identicon + label + truncated address, active highlighted), tap to switch, "Add Wallet" (→ /create or /import), "Manage" mode (rename, delete with name-confirmation)
 
-- [ ] Wire into DashboardContent wallet switcher modal
+- [x] Wire into DashboardContent wallet switcher modal
 
-- [ ] Commit
+- [x] Commit
 
 ### Task 24: Address Book
 
-- [ ] Create `src/features/dashboard/components/address-book.tsx` — list entries (identicon + label + address), add new (label + address with validation), edit label, delete, tap to select (fills send form)
+- [x] Create `src/features/dashboard/components/address-book.tsx` — list entries (identicon + label + address), add new (label + address with validation), edit label, delete, tap to select (fills send form)
 
-- [ ] Wire into DashboardContent address book modal + send flow integration
+- [x] Wire into DashboardContent address book modal + send flow integration
 
-- [ ] Commit
+- [x] Commit
 
 ---
 

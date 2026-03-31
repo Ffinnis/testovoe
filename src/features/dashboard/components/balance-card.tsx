@@ -18,7 +18,13 @@ export function BalanceCard({ onOpenSend, onOpenReceive }: BalanceCardProps) {
   const t = useTranslations("dashboard")
   const tc = useTranslations("common")
   const activeWallet = useWalletStore((s) => s.getActiveWallet())
-  const { data: balance, isLoading, isError, refetch } = useBalance()
+  const {
+    data: balance,
+    error,
+    isLoading,
+    isError,
+    refetch,
+  } = useBalance()
 
   if (!activeWallet) return null
 
@@ -31,7 +37,9 @@ export function BalanceCard({ onOpenSend, onOpenReceive }: BalanceCardProps) {
           <Skeleton className="h-10 w-40" />
         ) : isError ? (
           <div className="flex flex-col items-center gap-2">
-            <p className="text-sm text-destructive">{t("balance")}: —</p>
+            <p className="text-sm text-destructive">
+              {error?.message ?? tc("error")}
+            </p>
             <Button variant="ghost" size="sm" onClick={() => refetch()}>
               {tc("retry")}
             </Button>

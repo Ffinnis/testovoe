@@ -24,7 +24,13 @@ export function TransactionList({
 }: TransactionListProps) {
   const t = useTranslations("dashboard")
   const tc = useTranslations("common")
-  const { data: transactions, isLoading, isError, refetch } = useTransactions()
+  const {
+    data: transactions,
+    error,
+    isLoading,
+    isError,
+    refetch,
+  } = useTransactions()
 
   const [tab, setTab] = useState<TabFilter>("all")
   const [searchQuery, setSearchQuery] = useState("")
@@ -102,7 +108,9 @@ export function TransactionList({
           </div>
         ) : isError ? (
           <div className="flex flex-col items-center gap-2 py-8">
-            <p className="text-sm text-destructive">{tc("error")}</p>
+            <p className="text-sm text-destructive">
+              {error?.message ?? tc("error")}
+            </p>
             <Button variant="ghost" size="sm" onClick={() => refetch()}>
               {tc("retry")}
             </Button>

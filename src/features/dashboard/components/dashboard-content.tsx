@@ -1,7 +1,7 @@
 "use client"
 
 import "@/lib/polyfills"
-import { useState } from "react"
+import { useState, useCallback } from "react"
 import { useTranslations } from "next-intl"
 import { Separator } from "@/components/ui/separator"
 import { ResponsiveModal } from "@/shared/components/responsive-modal"
@@ -9,6 +9,10 @@ import { DashboardHeader } from "./dashboard-header"
 import { BalanceCard } from "./balance-card"
 import { TransactionList } from "./transaction-list"
 import { TransactionDetail } from "./transaction-detail"
+import { WalletSwitcher } from "./wallet-switcher"
+import { AddressBook } from "./address-book"
+import { ReceiveContent } from "@/features/receive/components/receive-content"
+import { SendFlow } from "@/features/send/components/send-flow"
 import type { ParsedTransaction } from "@/shared/lib/ton/transactions"
 
 export function DashboardContent() {
@@ -20,6 +24,32 @@ export function DashboardContent() {
   const [walletSwitcherOpen, setWalletSwitcherOpen] = useState(false)
   const [addressBookOpen, setAddressBookOpen] = useState(false)
   const [selectedTx, setSelectedTx] = useState<ParsedTransaction | null>(null)
+
+  // Bridge: address book → send flow
+  const [prefillAddress, setPrefillAddress] = useState<string | undefined>()
+  const [addressBookFromSend, setAddressBookFromSend] = useState(false)
+
+  const handleOpenAddressBookFromSend = useCallback(() => {
+    setAddressBookFromSend(true)
+    setAddressBookOpen(true)
+  }, [])
+
+  const handleSelectAddress = useCallback(
+    (address: string) => {
+      setAddressBookOpen(false)
+      if (addressBookFromSend) {
+        setPrefillAddress(address)
+        setSendOpen(true)
+        setAddressBookFromSend(false)
+      }
+    },
+    [addressBookFromSend],
+  )
+
+  const handleCloseSend = useCallback(() => {
+    setSendOpen(false)
+    setPrefillAddress(undefined)
+  }, [])
 
   return (
     <div className="flex flex-col gap-2 p-6">
@@ -45,48 +75,54 @@ export function DashboardContent() {
         }}
       />
 
-      {/* Stub: Send Overlay — Phase 6 */}
+      {/* Send Overlay */}
       <ResponsiveModal
         open={sendOpen}
-        onOpenChange={setSendOpen}
+        onOpenChange={(open) => {
+          if (!open) handleCloseSend()
+          else setSendOpen(true)
+        }}
         title={t("send.title")}
       >
-        <p className="p-4 text-center text-muted-foreground">
-          Coming in Phase 6
-        </p>
+        <SendFlow
+          initialAddress={prefillAddress}
+          onOpenAddressBook={handleOpenAddressBookFromSend}
+          onClose={handleCloseSend}
+        />
       </ResponsiveModal>
 
-      {/* Stub: Receive Overlay — Phase 6 */}
+      {/* Receive Overlay */}
       <ResponsiveModal
         open={receiveOpen}
         onOpenChange={setReceiveOpen}
         title={t("receive.title")}
       >
-        <p className="p-4 text-center text-muted-foreground">
-          Coming in Phase 6
-        </p>
+        <ReceiveContent />
       </ResponsiveModal>
 
-      {/* Stub: Wallet Switcher — Phase 6 */}
+      {/* Wallet Switcher */}
       <ResponsiveModal
         open={walletSwitcherOpen}
         onOpenChange={setWalletSwitcherOpen}
         title={t("walletSwitcher.title")}
       >
-        <p className="p-4 text-center text-muted-foreground">
-          Coming in Phase 6
-        </p>
+        <WalletSwitcher onClose={() => setWalletSwitcherOpen(false)} />
       </ResponsiveModal>
 
-      {/* Stub: Address Book — Phase 6 */}
+      {/* Address Book */}
       <ResponsiveModal
         open={addressBookOpen}
-        onOpenChange={setAddressBookOpen}
+        onOpenChange={(open) => {
+          setAddressBookOpen(open)
+          if (!open) setAddressBookFromSend(false)
+        }}
         title={t("addressBook.title")}
       >
-        <p className="p-4 text-center text-muted-foreground">
-          Coming in Phase 6
-        </p>
+        <AddressBook
+          onSelectAddress={
+            addressBookFromSend ? handleSelectAddress : undefined
+          }
+        />
       </ResponsiveModal>
     </div>
   )

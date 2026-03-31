@@ -1,4 +1,10 @@
 {
+  "welcome": {
+    "title": "TON Wallet",
+    "subtitle": "Self-custodial wallet for the Open Network",
+    "createButton": "Create New Wallet",
+    "importButton": "Import Existing Wallet"
+  },
   "common": {
     "copy": "Copy",
     "copied": "Copied!",

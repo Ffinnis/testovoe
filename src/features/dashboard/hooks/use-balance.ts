@@ -11,5 +11,6 @@ export function useBalance() {
     enabled: !!activeWallet?.address,
     refetchInterval: 10_000,
     placeholderData: keepPreviousData,
+    meta: { toastOnError: true },
   })
 }

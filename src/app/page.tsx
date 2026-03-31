@@ -6,8 +6,9 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { useWalletStore } from "@/shared/stores/wallet-store"
 import { getSessionKey } from "@/shared/lib/crypto-storage"
 import { UnlockScreen } from "@/features/wallet/unlock/components/unlock-screen"
+import { WelcomeScreen } from "@/features/wallet/welcome/components/welcome-screen"
 
-type PageState = "loading" | "redirect-create" | "redirect-dashboard" | "unlock"
+type PageState = "loading" | "welcome" | "redirect-dashboard" | "unlock"
 
 export default function EntryPage() {
   const router = useRouter()
@@ -22,15 +23,16 @@ export default function EntryPage() {
 
   const pageState: PageState = useMemo(() => {
     if (!isInitialized) return "loading"
-    if (wallets.length === 0) return "redirect-create"
+    if (wallets.length === 0) return "welcome"
     if (getSessionKey() !== null) return "redirect-dashboard"
     return "unlock"
   }, [isInitialized, wallets])
 
   useEffect(() => {
-    if (pageState === "redirect-create") router.push("/create")
-    else if (pageState === "redirect-dashboard") router.push("/dashboard")
+    if (pageState === "redirect-dashboard") router.push("/dashboard")
   }, [pageState, router])
+
+  if (pageState === "welcome") return <WelcomeScreen />
 
   if (pageState !== "unlock") {
     return (
