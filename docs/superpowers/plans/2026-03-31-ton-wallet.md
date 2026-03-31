@@ -120,21 +120,21 @@
 
 ### Task 11: ResponsiveModal
 
-- [ ] Create `src/shared/components/responsive-modal.tsx` — `useIsDesktop` (matchMedia 768px), renders shadcn `Dialog` on desktop, `Drawer` on mobile. Props: `open`, `onOpenChange`, `title`, `description?`, `children`
+- [x] Create `src/shared/components/responsive-modal.tsx` — `useIsDesktop` (matchMedia 768px via useSyncExternalStore), renders shadcn `Dialog` on desktop, `Drawer` on mobile. Props: `open`, `onOpenChange`, `title`, `description?`, `children`
 
-- [ ] Commit
+- [x] Commit
 
 ### Task 12: Address Display & Identicon
 
-- [ ] Create `src/shared/components/address-display.tsx` — `Identicon` (SVG 4x4 grid from address hash), `AddressDisplay` with two modes: `full` (color-chunked monospace, all characters visible) and truncated (with tooltip showing full address). Copyable on click.
+- [x] Create `src/shared/components/address-display.tsx` — `Identicon` (SVG 4x4 grid from address hash), `AddressDisplay` with two modes: `full` (color-chunked monospace, all characters visible) and truncated (with tooltip showing full address). Copyable on click.
 
-- [ ] Commit
+- [x] Commit
 
 ### Task 13: Security Warning Components
 
-- [ ] Create `src/shared/components/security-warnings.tsx` — `KnownAddressBadge` (green, P1), `UnknownAddressWarning` (yellow Alert, P1), `SimilarAddressDialog` (red AlertDialog with side-by-side address comparison, P2), `DustWarningBanner` (yellow Alert, P6)
+- [x] Create `src/shared/components/security-warnings.tsx` — `KnownAddressBadge` (green, P1), `UnknownAddressWarning` (yellow Alert, P1), `SimilarAddressDialog` (red AlertDialog with side-by-side address comparison, P2), `DustWarningBanner` (yellow Alert, P6)
 
-- [ ] Commit
+- [x] Commit
 
 ---
 
